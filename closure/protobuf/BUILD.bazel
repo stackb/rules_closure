@@ -12,12 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load("@//closure/compiler:closure_js_library.bzl", "closure_js_library")
+load("@io_bazel_rules_closure//closure/compiler:closure_js_library.bzl", "closure_js_library")
 load("@build_stack_rules_proto//rules:proto_plugin.bzl", "proto_plugin")
 
 package(default_visibility = ["//visibility:public"])
 
 licenses(["notice"])
+
+exports_files(["protobuf_javascript.patch"])
 
 closure_js_library(
     name = "jspb",
@@ -33,13 +35,13 @@ closure_js_library(
         "deprecated",
     ],
     deps = [
-        "//closure/goog/array",
-        "//closure/goog/asserts",
-        "//closure/goog/crypt",
-        "//closure/goog/crypt:base64",
-        "//closure/goog/object",
-        "//closure/goog/string",
-        "//closure/goog/useragent",
+        "@io_bazel_rules_closure//closure/goog/array",
+        "@io_bazel_rules_closure//closure/goog/asserts",
+        "@io_bazel_rules_closure//closure/goog/crypt",
+        "@io_bazel_rules_closure//closure/goog/crypt:base64",
+        "@io_bazel_rules_closure//closure/goog/object",
+        "@io_bazel_rules_closure//closure/goog/string",
+        "@io_bazel_rules_closure//closure/goog/useragent",
     ],
 )
 

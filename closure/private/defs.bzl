@@ -40,18 +40,18 @@ JS_LANGUAGES = depset([
 ])
 
 CLOSURE_LIBRARY_BASE_ATTR = attr.label_list(
-    default = [Label("//closure/goog:base")],
+    default = [Label("@io_bazel_rules_closure//closure/goog:base")],
 )
 
 CLOSURE_WORKER_ATTR = attr.label(
-    default = Label("//java/io/bazel/rules/closure:ClosureWorker"),
+    default = Label("@io_bazel_rules_closure//java/io/bazel/rules/closure:ClosureWorker"),
     executable = True,
     cfg = "exec",
 )
 
 # Necessary for checking ijs files
 UNUSABLE_TYPE_DEFINITION = attr.label(
-    default = Label("//closure/private:unusable_type.js"),
+    default = Label("@io_bazel_rules_closure//closure/private:unusable_type.js"),
     allow_single_file = True,
 )
 
