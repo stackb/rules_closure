@@ -13,7 +13,6 @@ bazel_dep(name = "build_stack_rules_proto", version = "4.1.1")
 bazel_dep(name = "closure-templates", version = "1.0.1")
 bazel_dep(name = "google_bazel_common", version = "0.0.1")
 bazel_dep(name = "platforms", version = "1.0.0")
-bazel_dep(name = "protobuf_javascript", version = "0.0.0")
 bazel_dep(name = "protobuf", version = "32.1", repo_name = "com_google_protobuf")
 bazel_dep(name = "rules_java", version = "8.16.1")
 bazel_dep(name = "rules_shell", version = "0.6.1")
@@ -23,6 +22,7 @@ bazel_dep(name = "rules_python", version = "1.5.3")
 bazel_dep(name = "rules_tsickle", version = "1.1.0")
 bazel_dep(name = "rules_web_testing_java", version = "0.4.1")
 bazel_dep(name = "rules_webtesting", version = "0.4.1")
+bazel_dep(name = "protobuf_javascript", version = "0.0.0")
 
 # google_bazel_common override is needed for @closure-compiler
 git_override(
@@ -35,23 +35,6 @@ git_override(
 # -------------------------------------------------------------------
 # Overrides
 # -------------------------------------------------------------------
-
-# NOTE: cannot upgrade past protobuf editions...
-#
-# Commit: 263ee701cba6b75e1f8eddad5adcdf74718318b1
-# Date: 2025-10-08 21:32:22 +0000 UTC
-# URL: https://github.com/protocolbuffers/protobuf-javascript/commit/263ee701cba6b75e1f8eddad5adcdf74718318b1
-#
-# remove writeZigzagVarint64BigInt
-# Size: 401599 (402 kB)
-archive_override(
-    module_name = "protobuf_javascript",
-    sha256 = "8a50071fbca5e4a26361e6c9d81dd842207f0005f7cc1720226f20c25a231805",
-    strip_prefix = "protobuf-javascript-263ee701cba6b75e1f8eddad5adcdf74718318b1",
-    urls = ["https://github.com/protocolbuffers/protobuf-javascript/archive/263ee701cba6b75e1f8eddad5adcdf74718318b1.tar.gz"],
-    patches = ["protobuf_javascript.patch"],
-    patch_strip = 1,
-)
 
 # Commit: 04fc63fb40bf30d2e5e0b3786028eb41218de979
 # Date: 2025-10-09 04:43:15 +0000 UTC
@@ -71,6 +54,29 @@ archive_override(
 # -------------------------------------------------------------------
 # additional http dependencies
 # -------------------------------------------------------------------
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+# NOTE: cannot upgrade past protobuf editions...
+#
+# Commit: 263ee701cba6b75e1f8eddad5adcdf74718318b1
+# Date: 2025-10-08 21:32:22 +0000 UTC
+# URL: https://github.com/protocolbuffers/protobuf-javascript/commit/263ee701cba6b75e1f8eddad5adcdf74718318b1
+#
+# remove writeZigzagVarint64BigInt
+# Size: 401599 (402 kB)
+# http_archive(
+#     name = "protobuf_javascript",
+#     patch_strip = 1,
+#     patches = ["protobuf_javascript.patch"],
+#     sha256 = "8a50071fbca5e4a26361e6c9d81dd842207f0005f7cc1720226f20c25a231805",
+#     strip_prefix = "protobuf-javascript-263ee701cba6b75e1f8eddad5adcdf74718318b1",
+#     urls = ["https://github.com/protocolbuffers/protobuf-javascript/archive/263ee701cba6b75e1f8eddad5adcdf74718318b1.tar.gz"],
+# )
+local_path_override(
+    module_name = "protobuf_javascript",
+    path = "/Users/pcj/go/src/github.com/protocolbuffers/protobuf-javascript",
+)
 
 http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
 
